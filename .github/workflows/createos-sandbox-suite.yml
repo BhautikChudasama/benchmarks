@@ -79,10 +79,6 @@ jobs:
           ref: 5cf32d05b39e97a15072cf1b546dba7117d84a85
           path: upstream
           persist-credentials: false
-      - name: Register the CreateOS OCI boot image
-        if: matrix.suite == 'oci-tti'
-        working-directory: upstream
-        run: git apply ../benchmarks/scripts/createos-oci-tti.patch
       - name: Apply test package aliases and lockfile
         if: env.PACKAGES == 'bhautikin'
         working-directory: upstream

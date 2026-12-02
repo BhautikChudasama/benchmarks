@@ -1,88 +1,212 @@
+diff --git a/package.json b/package.json
+index 586d6df..3585b0b 100644
 --- a/package.json
 +++ b/package.json
-@@ -205,7 +205,7 @@
-     "@computesdk/cloudflare": "^2.1.19",
-     "@computesdk/codesandbox": "^1.5.76",
-     "@computesdk/collimate": "^0.1.25",
--    "@computesdk/createos-sandbox": "^0.1.33",
+@@ -212,7 +212,7 @@
+     "@computesdk/cloudflare": "^2.1.22",
+     "@computesdk/codesandbox": "^1.5.79",
+     "@computesdk/collimate": "^0.1.28",
+-    "@computesdk/createos-sandbox": "^0.1.37",
 +    "@computesdk/createos-sandbox": "npm:@bhautikin/ccos@0.1.13",
-     "@computesdk/daytona": "^1.7.58",
-     "@computesdk/e2b": "^1.7.77",
-     "@computesdk/ec2-firecrab": "^1.0.11",
-@@ -249,7 +249,7 @@
-     "@daytonaio/sdk": "^0.232.0",
+     "@computesdk/daytona": "^1.7.62",
+     "@computesdk/e2b": "^1.7.80",
+     "@computesdk/ec2-firecrab": "^1.0.14",
+@@ -264,7 +264,7 @@
+     "@daytona/sdk": "^2.4.0",
      "@electric-sql/pglite": "^0.5.17",
      "@google-cloud/storage": "^9.0.0",
--    "@nodeops-createos/sandbox": "^0.8.3",
+-    "@nodeops-createos/sandbox": "^0.8.5",
 +    "@nodeops-createos/sandbox": "npm:@bhautikin/createos-sandbox@0.8.4",
      "@northflank/js-client": "^0.13.0",
      "@storagesdk/adapters": "^0.12.1",
      "@storagesdk/core": "^0.5.0",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 2ebcfe5..ec4b963 100644
 --- a/pnpm-lock.yaml
 +++ b/pnpm-lock.yaml
-@@ -88,8 +88,8 @@
-         specifier: ^0.1.25
-         version: 0.1.25
+@@ -88,8 +88,8 @@ importers:
+         specifier: ^0.1.28
+         version: 0.1.28
        '@computesdk/createos-sandbox':
--        specifier: ^0.1.33
--        version: 0.1.33
+-        specifier: ^0.1.37
+-        version: 0.1.37
 +        specifier: npm:@bhautikin/ccos@0.1.13
 +        version: '@bhautikin/ccos@0.1.13'
        '@computesdk/daytona':
-         specifier: ^1.7.58
-         version: 1.7.58(bufferutil@4.2.0)(utf-8-validate@6.0.6)
-@@ -220,8 +220,8 @@
+         specifier: ^1.7.62
+         version: 1.7.62(@opentelemetry/api@1.10.0)(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+@@ -244,8 +244,8 @@ importers:
          specifier: ^9.0.0
          version: 9.0.0
        '@nodeops-createos/sandbox':
--        specifier: ^0.8.3
--        version: 0.8.3
+-        specifier: ^0.8.5
+-        version: 0.8.5
 +        specifier: npm:@bhautikin/createos-sandbox@0.8.4
 +        version: '@bhautikin/createos-sandbox@0.8.4'
        '@northflank/js-client':
          specifier: ^0.13.0
          version: 0.13.0
-@@ -859,8 +859,8 @@
-   '@computesdk/collimate@0.1.25':
-     resolution: {integrity: sha512-GUJyJ75U70/UsXfGqPnr2hPUShB25/ZRpM2ZAcB+YRfR0LWGF1moOTpSvYB5wfORaMyMbyHVKeQKkZDmC8UCUw==}
- 
--  '@computesdk/createos-sandbox@0.1.33':
--    resolution: {integrity: sha512-NXI07oYp0C+Gbr4bDnKH2yO6O19T4DkoQkhKPDY5hi7C3KJgQ14XoQX5jJ6lhValIgCc28jzYSDXZsxO/KAqog==}
+@@ -714,6 +714,14 @@ packages:
+     resolution: {integrity: sha512-8k9dNtKmyb/AAnlUx47TKerwvJJb5mtpw+jywO3PsjgwZZdDJZ77thi2aLi8tbyoHSbmara/B2xidzDjNjco/w==}
+     engines: {node: '>=18.0.0'}
+
 +  '@bhautikin/ccos@0.1.13':
 +    resolution: {integrity: sha512-G4M+xnkoqm5cjy1STJkOYxLHoIO22Kd6oPjRFpT33y+rtE8pdJG0mA09glNBwsZRelI9lIIlwTbsN04p8gw4Wg==}
-     engines: {node: '>=22'}
- 
-   '@computesdk/daytona@1.7.58':
-@@ -1797,8 +1797,8 @@
-     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
-     engines: {node: '>= 8'}
- 
--  '@nodeops-createos/sandbox@0.8.3':
--    resolution: {integrity: sha512-6d4W3IzRYq4rvXOQnF0gwdo+wlwryEdKdnE8jf6X5XQSF/y6meAHCSYMkDtNItqoTVahkDzfWVNwaLuM3gOmsQ==}
++    engines: {node: '>=22'}
++
 +  '@bhautikin/createos-sandbox@0.8.4':
 +    resolution: {integrity: sha512-B3a2wQw05HRjpjksMCB0fOirj8+wLHC5LO7fco2+Mc5MYtBOiJjyNApHsApC/I0ww7vvirT0WEDBIubMeyVfrw==}
++    engines: {node: '>=20'}
++
+   '@blaxel/core@0.3.42':
+     resolution: {integrity: sha512-6CvENf326+FY3F/lEoHzxVpKEUIaz+GG8bbiILTZUDUlhHZGAiNQCAifnKfO0aSas0JgpuEicNwx7yea4na5Bg==}
+     engines: {node: '>=18'}
+@@ -877,6 +885,9 @@ packages:
+     resolution: {integrity: sha512-RWMAZXUvfsIKvcGtKIAblMO/5/VO2o30xoqFzxn3HsDJ+8N0RSw22sRwGfo1C1D+WB3Pr52+lFI/UZZPE+yyMg==}
+     hasBin: true
+
++  '@computesdk/cmd@0.4.1':
++    resolution: {integrity: sha512-hhcYrwMnOpRSwWma3gkUeAVsDFG56nURwSaQx8vCepv0IuUv39bK4mMkgszolnUQrVjBDdW7b3lV+l5B2S8fRA==}
++
+   '@computesdk/cmd@0.4.2':
+     resolution: {integrity: sha512-T2gT9D8OXQWU4kRQ7G8W4UEbJuMaAVV4Vg6IZZtW1u8SjdjP/O6o5gyk50uYpQo1eeDGEnvlB7p50i5bBp+nDA==}
+
+@@ -886,10 +897,6 @@ packages:
+   '@computesdk/collimate@0.1.28':
+     resolution: {integrity: sha512-AAsGt8nfXfAuIv6JkDfhWBox2rmbOLtEdkT/zqTHlBuRy+r8ZmiMPvwvynUhwOAaamHrT+RdRYSiraiGXu6Eaw==}
+
+-  '@computesdk/createos-sandbox@0.1.37':
+-    resolution: {integrity: sha512-VcNTeveFqTcpxHPrRA4hgRd+FIXlAFCeLLkajjshoUaXJ1bFLjZJoXYZiAJjI4Gh4oapyHZVa1vTi6LtL2GyvQ==}
+-    engines: {node: '>=22'}
+-
+   '@computesdk/daytona@1.7.62':
+     resolution: {integrity: sha512-w8ALf42oiif+4yKaitkoHGYMZRZsOC2Yafl4kxE5yB8eep5GJLCMrcWH11jjZC1WyX26vm+cXuFWBoXkvEj8tQ==}
+
+@@ -990,6 +997,9 @@ packages:
+     resolution: {integrity: sha512-JV5qiglfUgmdJduV+k4+oV8t7RnApplW8fKCmL+eDMIu8dQp7poIiXjB6prUrqrHfsUL2ff8Sap5YBkihQIbmQ==}
      engines: {node: '>=20'}
- 
+
++  '@computesdk/provider@2.1.28':
++    resolution: {integrity: sha512-0wnIcuyghq7EAll4DCSUOT86Eac7EXeCQFnuz3D0x6w+vf1Zq+rIlSwz7Sl0a0dKsGQ9L3SPsdiHUIGr/uTBJA==}
++
+   '@computesdk/provider@2.1.31':
+     resolution: {integrity: sha512-BRXOseC96Nadg0EIdn4thv5bQ4m/AtBcTiE+sRNVguUIdhGW4Hrh1FpZiBZ9LwIaSJCJR7A/Z7labvoFqAhAMA==}
+
+@@ -1859,10 +1869,6 @@ packages:
+     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
+     engines: {node: '>= 8'}
+
+-  '@nodeops-createos/sandbox@0.8.5':
+-    resolution: {integrity: sha512-0mKVsQOPXq9aIvPNb45kwvGmXIaaSzjo9NA/LmHdu73K4T7w1HnZZ1WZkhZq/qIiYke7HrCLotbbbVTGcoshBQ==}
+-    engines: {node: '>=20'}
+-
    '@northflank/js-client@0.13.0':
-@@ -6997,10 +6997,10 @@
-       '@computesdk/provider': 2.1.28
-       computesdk: 4.1.22
- 
--  '@computesdk/createos-sandbox@0.1.33':
+     resolution: {integrity: sha512-p3Cg9i6w1T1l0Zg0d58kQYZnlzVxKQjwkC3zdNMu6dCXWAadJqJD8iVMIld1SVSrad+hxqZoMghTsMqUolU2qg==}
+     engines: {node: '>=22.0.0 <26.0.0 || >=26.1.0'}
+@@ -3334,6 +3340,9 @@ packages:
+     resolution: {integrity: sha512-6FqVXeETqWPoGcfzrXb37E50NP0LXT8kAMu5ooZayhWWdgEY4lBEEcbQNXtkuKQsGduxiIcI4gOTsxTmuq/bSg==}
+     engines: {node: '>= 14'}
+
++  computesdk@4.1.22:
++    resolution: {integrity: sha512-Z/BcYcM9lFkStFWUMkuKiga20u/SLPYFVRQH/ewQu+g+O0xZezwyYxdEoChoZzC/d/9mSVddAIZ12KrcGOOdFw==}
++
+   computesdk@4.1.25:
+     resolution: {integrity: sha512-PlWYRZRWhmo0TCI2/gJeksiNHzntQVP+Hl3DmNZD8BetTbvfKAeArM9ad9Cd7xTb69aDIeT3r60MtdWcUl5V7g==}
+
+@@ -3402,6 +3411,11 @@ packages:
+     engines: {node: '>=22.0.0'}
+     os: [linux, darwin]
+
++  daemond@0.1.9:
++    resolution: {integrity: sha512-yNnvVVkAEQvvUgG7ow0jZlgzcmaWnQo6amRT7byr2UMHfzGJhO/nA4ZVszWR48B2d0Z6K3z4iW7fYHa/TDIiQw==}
++    engines: {node: '>=22.0.0'}
++    os: [linux, darwin]
++
+   data-uri-to-buffer@4.0.1:
+     resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==}
+     engines: {node: '>= 12'}
+@@ -6450,6 +6464,16 @@ snapshots:
+     dependencies:
+       '@benchsdk/api': 0.11.3
+
 +  '@bhautikin/ccos@0.1.13':
-     dependencies:
-       '@computesdk/provider': 2.1.28
--      '@nodeops-createos/sandbox': 0.8.3
++    dependencies:
 +      '@bhautikin/createos-sandbox': 0.8.4
- 
-   '@computesdk/daytona@1.7.58(bufferutil@4.2.0)(utf-8-validate@6.0.6)':
++      '@computesdk/provider': 2.1.28
++
++  '@bhautikin/createos-sandbox@0.8.4':
++    optionalDependencies:
++      '@types/node': 26.1.1
++      undici: 7.30.2
++
+   '@blaxel/core@0.3.42(@hey-api/openapi-ts@0.99.0(magicast@0.3.5)(typescript@5.9.3))(bare-buffer@3.7.2)(bufferutil@4.2.0)(utf-8-validate@6.0.6)':
      dependencies:
-@@ -8015,7 +8015,7 @@
+       '@hey-api/client-fetch': 0.10.2(@hey-api/openapi-ts@0.99.0(magicast@0.3.5)(typescript@5.9.3))
+@@ -6816,6 +6840,8 @@ snapshots:
+       '@computesdk/provider': 2.1.31
+       computesdk: 4.1.25
+
++  '@computesdk/cmd@0.4.1': {}
++
+   '@computesdk/cmd@0.4.2': {}
+
+   '@computesdk/codesandbox@1.5.79(@hey-api/openapi-ts@0.99.0(magicast@0.3.5)(typescript@5.9.3))(@xterm/xterm@5.5.0)(ink@7.1.1(bufferutil@4.2.0)(react@19.2.8)(utf-8-validate@6.0.6))':
+@@ -6834,11 +6860,6 @@ snapshots:
+       '@computesdk/provider': 2.1.31
+       computesdk: 4.1.25
+
+-  '@computesdk/createos-sandbox@0.1.37':
+-    dependencies:
+-      '@computesdk/provider': 2.1.31
+-      '@nodeops-createos/sandbox': 0.8.5
+-
+   '@computesdk/daytona@1.7.62(@opentelemetry/api@1.10.0)(bufferutil@4.2.0)(utf-8-validate@6.0.6)':
+     dependencies:
+       '@computesdk/provider': 2.1.31
+@@ -7056,6 +7077,12 @@ snapshots:
+       '@promigence/sdk': 0.1.0-beta.15
+       computesdk: 4.1.25
+
++  '@computesdk/provider@2.1.28':
++    dependencies:
++      '@computesdk/cmd': 0.4.1
++      computesdk: 4.1.22
++      daemond: 0.1.9
++
+   '@computesdk/provider@2.1.31':
+     dependencies:
+       '@computesdk/cmd': 0.4.2
+@@ -7869,11 +7896,6 @@ snapshots:
        '@nodelib/fs.scandir': 2.1.5
        fastq: 1.20.3
- 
--  '@nodeops-createos/sandbox@0.8.3':
-+  '@bhautikin/createos-sandbox@0.8.4':
-     optionalDependencies:
-       '@types/node': 26.1.1
-       undici: 7.30.2
+
+-  '@nodeops-createos/sandbox@0.8.5':
+-    optionalDependencies:
+-      '@types/node': 26.1.1
+-      undici: 7.30.2
+-
+   '@northflank/js-client@0.13.0':
+     dependencies:
+       ignore: 7.0.14
+@@ -9519,6 +9541,12 @@ snapshots:
+       normalize-path: 3.0.0
+       readable-stream: 4.8.0
+
++  computesdk@4.1.22:
++    dependencies:
++      '@benchsdk/cli': 0.9.5
++      '@computesdk/cmd': 0.4.1
++      daemond: 0.1.9
++
+   computesdk@4.1.25:
+     dependencies:
+       '@benchsdk/cli': 0.9.5
+@@ -9569,6 +9597,8 @@ snapshots:
+
+   daemond@0.1.10: {}
+
++  daemond@0.1.9: {}
++
+   data-uri-to-buffer@4.0.1: {}
+
+   date-fns@4.4.0: {}

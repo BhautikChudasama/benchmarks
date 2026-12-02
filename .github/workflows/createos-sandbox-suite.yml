@@ -76,7 +76,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: computesdk/benchmarks
-          ref: 67d990c4f860cb5c90f0e8628d283a5e38274023
+          ref: 5cf32d05b39e97a15072cf1b546dba7117d84a85
           path: upstream
           persist-credentials: false
       - name: Register the CreateOS OCI boot image

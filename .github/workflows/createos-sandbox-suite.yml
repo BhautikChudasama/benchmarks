@@ -58,7 +58,7 @@ jobs:
   benchmark:
     needs: select
     name: CreateOS / ${{ matrix.suite }}
-    runs-on: namespace-profile-default
+    runs-on: ${{ inputs.benchmark == 'sandbox-cpu-burst' && 'ubuntu-latest' || 'namespace-profile-default' }}
     timeout-minutes: ${{ matrix.suite == 'sandbox-soak' && 420 || 120 }}
     strategy:
       fail-fast: false

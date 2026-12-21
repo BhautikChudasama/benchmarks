@@ -79,6 +79,12 @@ jobs:
           ref: 5cf32d05b39e97a15072cf1b546dba7117d84a85
           path: upstream
           persist-credentials: false
+      - name: Configure US CPU Burst (4 vCPU / 8 GiB, one-CPU reference)
+        if: matrix.suite == 'sandbox-cpu-burst'
+        working-directory: upstream
+        run: |
+          git apply ../benchmarks/scripts/createos-cpu-burst.patch
+          echo 'CREATEOS_SANDBOX_BASE_URL=https://api-us.sb.createos.sh' >> "$GITHUB_ENV"
       - name: Register the CreateOS OCI boot image
         if: matrix.suite == 'oci-tti'
         working-directory: upstream

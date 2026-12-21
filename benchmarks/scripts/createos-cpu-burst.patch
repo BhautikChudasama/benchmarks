@@ -1,0 +1,39 @@
+--- a/benchmarks/stealth/sandbox/sandbox-cpu-burst.bench.ts
++++ b/benchmarks/stealth/sandbox/sandbox-cpu-burst.bench.ts
+@@ -118,7 +118,11 @@
+   'run-cloud': standard({ cpu: 1, memory: 2048 }),
+   beam: standard({ cpu: 1, memory: 2048 }),
+   blaxel: standard({ memory: 2048 }),
+-  createos: standard({ cpus: 1, memoryMb: 2048 }),
++  createos: providerSpecific(
++    'CreateOS fork experiment: 4 vCPU / 8 GiB with the one-CPU reference and four workers.',
++    { expectedCpu: 1, expectedMemoryMb: 8192 },
++    { shape: 's-4vcpu-8gb', cpus: 4, memoryMb: 8192 },
++  ),
+   daytona: standard({ resources: { cpu: 1, memory: 2, disk: 20 } }),
+   e2b: providerSpecific(
+     'E2B sizes CPU/memory at template build time. The shared registry pins the 8-vCPU base-8cpu-16gb template; cpu-burst replaces it with the shared base template, so actual allocation is whatever base provides.',
+@@ -313,7 +317,7 @@
+ 
+   const resource = getCpuBurstResourceSpec(p.name, p.sandboxOptions);
+   const resourceMeta = {
+-    resourceProfile: CPU_BURST_RESOURCE_PROFILE.label,
++    resourceProfile: p.name === 'createos' ? '4 vCPU / 8 GiB (1-CPU reference)' : CPU_BURST_RESOURCE_PROFILE.label,
+     resourceStatus: resource.status,
+     resourceNote: resource.note,
+   };
+@@ -346,6 +350,14 @@
+     createMs = performance.now() - createStart;
+     measure({ createMs });
+ 
++    if (p.name === 'createos') {
++      const probe = await sandbox.runCommand("nproc; awk '/^MemTotal:/ {print $2}' /proc/meminfo");
++      const [cpus, memoryKiB] = (probe.stdout ?? '').trim().split(/\s+/).map(Number);
++      if (probe.exitCode !== 0 || cpus !== 4 || !(memoryKiB > 7 * 1024 ** 2 && memoryKiB <= 8 * 1024 ** 2)) {
++        throw new Error(`Unexpected CreateOS guest size: ${cpus} CPUs, ${memoryKiB} KiB`);
++      }
++      log('Verified CreateOS guest size', { level: 'info', meta: { cpus, memoryKiB } });
++    }
+     workload = await step('burst', async () => {
+       const result = await runCpuBurstWorkload(sandbox!, {
+         providerName: p.name,

@@ -38,7 +38,9 @@ if (mode === 'matrix') {
     if (!rows.length) throw new Error('Benchmark produced no score rows');
     for (const row of rows) {
       if (row.provider !== 'createos') throw new Error('Unexpected participant ' + row.provider);
-      const dimensions = JSON.stringify(row.dimensions);
+      const dimensions = JSON.stringify(selection === 'sandbox-cpu-burst'
+        ? { ...row.dimensions, shape: 's-4vcpu-8gb', referenceVcpu: 1, workers: 4 }
+        : row.dimensions);
       const score = row.skipped ? 'Skipped' : row.compositeScore.toFixed(2);
       const success = row.skipped ? '—' : (100 * row.successRate).toFixed(1) + '%';
       const line = '| ' + [selection, process.env.ADAPTER_RELEASE, process.env.SDK_RELEASE, dimensions, score, success].join(' | ') + ' |';
